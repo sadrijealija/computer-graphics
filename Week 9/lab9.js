@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/Addons.js'
+import GUI from 'three/examples/jsm/libs/lil-gui.module.min.js'
 
 const scene = new THREE.Scene()
 
@@ -21,7 +22,8 @@ floor.receiveShadow = true
 floor.rotation.x = -Math.PI / 2
 scene.add(floor)
 
-scene.add(new THREE.AmbientLight(0xffffff, 0.5))
+const ambient = new THREE.AmbientLight(0xffffff, 0.5)
+scene.add(ambient)
 
 const directional = new THREE.DirectionalLight(0xffffff, 2)
 directional.castShadow = true
@@ -108,5 +110,13 @@ function animate(){
     control.update()
     renderer.render(scene, camera)
 }
+
+
+const gui = new GUI()
+
+gui.add(ambient, 'intensity', 0, 5).name('Ambient Light')
+gui.add(directional, 'intensity', 0, 10).name('Directional Light')
+gui.add(point, 'intensity', 0, 100).name('Point Light')
+gui.add(spotLight, 'intensity', 0, 200).name('Spot Light')
 
 animate()
