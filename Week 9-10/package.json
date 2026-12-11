@@ -12,6 +12,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "lil-gui": "^0.21.0",
     "three": "^0.187.0",
     "vite": "^8.4.1"
   }
